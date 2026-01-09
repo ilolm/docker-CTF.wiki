@@ -24,7 +24,7 @@ Next, I checked the web service running on port 8080:
 http://docker.thm:8080
 ```
 
-The page showed a simple login form. No fancy functionality, no extra pages — which usually means the authentication logic itself is the attack surface.
+The page showed a simple login form. No fancy functionality, no extra pages which usually means the authentication logic itself is the attack surface.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/e285900e-a404-4a8e-b400-52e966251f0d" width="700" />
@@ -54,7 +54,7 @@ After logging in, the application leaked **database credentials**, which was exa
 
 ---
 
-## 3. Flag 1 – `user.txt`
+## 3. Flag 1: `user.txt`
 
 ### MySQL Access
 
@@ -72,7 +72,7 @@ mysql -u [REDACTED] -p -h docker.thm --skip-ssl
 
 Inside the database, I found two users with **MD5-hashed passwords**. There was even a hint pointing toward `crackstation.net`, so cracking them didn’t take long.
 
-Once I had the plaintext passwords, I tried them against SSH — and it worked.
+Once I had the plaintext passwords, I tried them against SSH and it worked.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/18863aab-c102-4a7a-a500-1bc1c46fdd3a" width="600" />
@@ -82,11 +82,11 @@ Once I had the plaintext passwords, I tried them against SSH — and it worked.
 
 ---
 
-## 4. Flag 2 – `gleb.txt`
+## 4. Flag 2: `gleb.txt`
 
 After logging in, I started looking around the home directory and quickly noticed a folder called `docker-web`.
 
-Inside it was a `docker-compose.yaml` file. One file led to another, and eventually I ended up checking `nginx.Dockerfile` — where I found **Gleb’s password hardcoded in plain text**.
+Inside it was a `docker-compose.yaml` file. One file led to another, and eventually I ended up checking `nginx.Dockerfile` where I found **Gleb’s password hardcoded in plain text**.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2ce9cb87-040f-48d5-aab6-132dada43b0e" width="600" />
@@ -104,13 +104,11 @@ ssh gleb@docker.thm -p 23
 
 ---
 
-## 5. Flag 3 – `rebeca.txt`
+## 5. Flag 3: `rebeca.txt`
 
 With access as Gleb, I started checking for privilege escalation opportunities.
 
 Running basic checks revealed something very dangerous: `/usr/bin/find` had the **SUID bit set**, and it was owned by the user **rebeca**.
-
-That’s a classic misconfiguration.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/cbece948-db7b-4349-8626-7391dc95e2f4" width="600" />
@@ -128,7 +126,7 @@ find . -exec /bin/bash -p \; -quit
 
 ---
 
-## 6. Flag 4 – `docker-root.txt`
+## 6. Flag 4: `docker-root.txt`
 
 The shell I had wasn’t very clean, so I decided to pivot properly.
 
@@ -160,9 +158,9 @@ At this point, I had **root inside the Docker container**.
 
 ---
 
-## 7. Flag 5 – `root.txt` (Host Escape)
+## 7. Flag 5: `root.txt` (Host Escape)
 
-Getting root inside the container wasn’t the end goal — the final challenge was escaping to the **host machine**.
+Getting root inside the container wasn’t the end goal, the final challenge was escaping to the **host machine**.
 
 While poking around `/home/gleb`, I noticed an `html` directory that looked suspicious. It turned out to be a **volume mounted from the host**.
 
