@@ -67,7 +67,7 @@ mysql -u [REDACTED] -p -h docker.thm --skip-ssl
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0a48f994-2073-4ee2-95ef-4bf5bdfa2f89" />
   <br><br>
-  <img src="https://github.com/user-attachments/assets/b9521619-7653-4f3a-852e-e4bd207a8017" width="600" />
+  <img src="https://github.com/user-attachments/assets/a96ebe68-6585-4888-ad5b-239e164ce396" width="600"/>
 </p>
 
 Inside the database, I found two users with **MD5-hashed passwords**. There was even a hint pointing toward `crackstation.net`, so cracking them didn’t take long.
